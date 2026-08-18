@@ -1,0 +1,10 @@
+{
+  "root": {
+    "tools": ["Read", "Grep", "Task"],
+    "permissionMode": "default",
+    "delegatesTo": ["tier1"]
+  },
+  "scopes": [
+    { "scope": "project", "path": "agents", "dir": "." }
+  ]
+}

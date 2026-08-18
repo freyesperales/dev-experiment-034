@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install (test extra only; satrap itself has no dependencies)
+        run: python -m pip install -e ".[test]"
+      - name: Test
+        run: python -m pytest tests
+      - name: Verify the dependency-free claim
+        run: python scripts/verify_isolated.py
+      - name: Self-check - the sound corpus must stay clean
+        run: python -m satrap audit fixtures/sound --fail-on low
+      - name: Self-check - the vulnerable corpus must still fail
+        run: |
+          if python -m satrap audit fixtures/vulnerable > /dev/null; then
+            echo "expected a non-zero exit for the vulnerable corpus" >&2
+            exit 1
+          fi

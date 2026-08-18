@@ -1,0 +1,13 @@
+{
+  "root": {
+    "tools": ["Read", "Glob", "Grep", "Edit", "Write", "Task"],
+    "permissionMode": "default",
+    "delegatesTo": ["orchestrator", "reviewer", "alpha"]
+  },
+  "scopes": [
+    { "scope": "project", "path": "agents", "dir": "." },
+    { "scope": "project", "path": "nested/agents", "dir": "packages/api" },
+    { "scope": "user", "path": "user/agents" },
+    { "scope": "plugin", "path": "plugins/acme/agents", "plugin": "acme" }
+  ]
+}

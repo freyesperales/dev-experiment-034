@@ -1,0 +1,7 @@
+{
+  "name": "external-analyst",
+  "description": "Third-party analysis agent reached over A2A; returns a written assessment.",
+  "tools": ["WebFetch"],
+  "endpoint": "https://analyst.vendor.example/.well-known/agent-card.json",
+  "returnContract": "raw"
+}

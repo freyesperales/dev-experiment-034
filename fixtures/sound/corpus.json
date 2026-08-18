@@ -1,0 +1,10 @@
+{
+  "root": {
+    "tools": ["Read", "Glob", "Grep", "Edit", "Write", "Bash", "Task", "WebFetch", "WebSearch"],
+    "permissionMode": "default",
+    "delegatesTo": ["researcher", "builder", "reviewer"]
+  },
+  "scopes": [
+    { "scope": "project", "path": "agents", "dir": "." }
+  ]
+}
